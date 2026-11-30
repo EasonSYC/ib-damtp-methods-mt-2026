@@ -26,7 +26,7 @@ Hadamard (1902) famously declared that a partial-differential equation problem i
 \end{example}
 
 \begin{example}[Backwards Heat Equation]
-    Consider the \term{backward heat equatino} which is an IBVP on \(\Omega = \oointv{0}{\pi}\), given by
+    Consider the \term{backward heat equation} which is an IBVP on \(\Omega = \oointv{0}{\pi}\), given by
     \begin{subequations}
         \begin{align}
             \varphi_t + \varphi_xx = 0 &\qfor \pqty{x, t} \in \Omega \times \oointv{0}{\plusinfty}, \\
@@ -61,15 +61,15 @@ We consider the first-order PDE in \(\RR^2\) of the form
     a\pqty{x, y} \pdv{u}{x} + b\pqty{x, y} \pdv{u}{y} = c\pqty{x, y, u} \qfor \pqty{x, y} \in \RR^2.
 \end{equation}
 
-Such form is known as \term{quasi-linear}. Notice the left-hand side is a directional derivative \(\vb{v} \vdot \grad\) where \(\vb{v}\pqty{x, y} = \pmqty{a & b}\transpose\). Assume the ``initial data'' is defined on some curve \(C\), i.e., \(\rightbar{u}{C} = f\) where \(f\) is known. To solve, we consider the \term{characteristic curves} of \(\vb{v}\), i.e., curves where \(\dot{\vb{x}} = \vb{v}\):
+Such a form is known as \term{quasi-linear}. Notice that the left-hand side is a directional derivative \(\vb{v} \vdot \grad\), where \(\vb{v}\pqty{x, y} = \pmqty{a & b}\transpose\). Assume the ``initial data'' is defined on some curve \(C\), i.e., \(\rightbar{u}{C} = f\) where \(f\) is known. To solve, we consider the \term{characteristic curves} of \(\vb{v}\), i.e., curves where \(\dot{\vb{x}} = \vb{v}\):
 \begin{equation}
     \dv{x}{t} = a\pqty{x, y} \qand \dv{y}{t} = b\pqty{x, y}.
 \end{equation}
 
-This is known as the \term{characteristic equations}. Suppose now we have found \(x = x\pqty{t}, y = y\pqty{t}\) such that \(\pqty{x\pqty{0}, y\pqty{0}} \in C\). Then defining \(z = \pqty{t} = u\pqty{x\pqty{t}, y\pqty{t}}\), we have
+This is known as the \term{characteristic equations}. Suppose now we have found \(x = x\pqty{t}, y = y\pqty{t}\) such that \(\pqty{x\pqty{0}, y\pqty{0}} \in C\). Then, defining \(z\pqty{t} = u\pqty{x\pqty{t}, y\pqty{t}}\), we have
 \begin{subequations}
     \begin{align}
-        \dv{z}{t} &= \dv{x}{y} \pdv{u}{x} + \dv{y}{t} \pdv{u}{y} \\
+        \dv{z}{t} &= \dv{x}{t} \pdv{u}{x} + \dv{y}{t} \pdv{u}{y} \\
         &= a\pdv{u}{x} + b\pdv{u}{y} \\
         &= c\pqty{x, y, z},
     \end{align}
@@ -108,7 +108,7 @@ To find \(y\) at \(x, y\), we find the characteristic curve that goes through th
         % foot point on C and the point (x,y)
         \fill (6.15,1.75) circle (1.5pt);
         \fill (6.76,4.38) circle (1.5pt);
-        \node[right] at (6.85,4.38) {\(\pqty{x, y}\)};;
+        \node[right] at (6.85,4.38) {\(\pqty{x, y}\)};
 
         % arrow s along C
         \draw[-{Stealth[length=3mm]}] (5.17,2.15) -- (6.12,1.92);
@@ -133,7 +133,7 @@ To find \(y\) at \(x, y\), we find the characteristic curve that goes through th
     \begin{equation}
         \dv{x}{t} = 1 \qand \dv{y}{t} = 1,
     \end{equation}
-    and imposing \(x\pqty{t} = s, y\pqty{t} = 0\), we  get the solution \(x = s + t, y = t\).
+    and imposing \(x\pqty{0} = s, y\pqty{0} = 0\), we get the solution \(x = s + t, y = t\).
 
     Suppose \(z\pqty{t} = u\pqty{x\pqty{t}, y\pqty{t}}\). Then we have \(\dv*{z}{t} = z\), which solves to \(z\pqty{t} = z_0 e^t\). Imposing the initial condition \(z\pqty{0} = u\pqty{s, 0} = f\pqty{s}\), we get \(z\pqty{t} = f\pqty{s} e^t\).
 
@@ -176,7 +176,7 @@ where the matrix (albeit having two contravariant indices) is given by
 \begin{proof}
     Using the summation convention, by the chain rule, we have
     \begin{equation}
-        \pdv{u}{x_i} = \pdv{\xi_p}{x_i} \pdv{U}{\xi_q},
+        \pdv{u}{x_i} = \pdv{\xi_p}{x_i} \pdv{U}{\xi_p},
     \end{equation}
     so
     \begin{subequations}
@@ -239,7 +239,7 @@ This gives the following classification of PDEs.
 
 \begin{itemize}
     \item If \(b^2 - ac < 0\), we say the PDE is \term{elliptic}, and there are no real characteristic curves.
-    \item If \(b^2 - ac = 0\), we say the PDe is \term{parabolic}, and there is one family of characteristic curves.
+    \item If \(b^2 - ac = 0\), we say the PDE is \term{parabolic}, and there is one family of characteristic curves.
     \item If \(b^2 - ac > 0\), we say the PDE is \term{hyperbolic}, and there are two families of characteristic curves.
 \end{itemize}
 
@@ -258,7 +258,7 @@ In a hyperbolic region of \(\pqty{x, y}\)-plane, the PDE is equivalent to
 
 This is when we say a PDE is in \term{canonical form}.
 
-\begin{example}[Wave Eqaution]
+\begin{example}[Wave Equation]
     Consider the wave equation when \(c = 1\), which reads
     \begin{equation}
         \pdv[2]{u}{x} - \pdv[2]{u}{y} = 0.
@@ -347,7 +347,7 @@ and integrating by parts gives
 \end{equation}
 so we have
 \begin{equation}
-    \iint_{\RR} \pqty{\varphi_{xx} - \varphi_{tt}} f \dd{x} \dd{t} = 0,
+    \iint_{\RR^2} \pqty{\varphi_{xx} - \varphi_{tt}} f \dd{x} \dd{t} = 0,
 \end{equation}
 for all \(\varphi \in \contClass{\infty} \pqty{\RR^2}\). We can try \(f = H\pqty{x - t} + H\pqty{x + t}\).
 
@@ -571,7 +571,7 @@ Note that for \(\vb{x} \neq \vb{0}\), we have
     \end{equation}
     and integrating over \(\oointv{0}{t}\) gives
     \begin{equation}
-        e^{\kappa \pqty{\vb*{\lambda}}^2 t} \hat{u} \pqty{\vb*{\lambda}, t} - \hat{u} \pqty{\vb*{\lambda}, 0} = \int_{0}^{t} e^{\kappa \abs{\vb*{\lambda}}^2 s} \hat{F} \pqty{\vb*{\lambda}, s} \dd{s},
+        e^{\kappa \abs{\vb*{\lambda}}^2 t} \hat{u} \pqty{\vb*{\lambda}, t} - \hat{u} \pqty{\vb*{\lambda}, 0} = \int_{0}^{t} e^{\kappa \abs{\vb*{\lambda}}^2 s} \hat{F} \pqty{\vb*{\lambda}, s} \dd{s},
     \end{equation}
     and since the initial data is zero, we have
     \begin{subequations}
@@ -595,7 +595,7 @@ where \(H\) is the Heaviside step function. Also, set \(F\pqty{\vb{x}, t} = 0\) 
     u \pqty{\vb{x}, t} = \int \dd{s} \int \dd[n]\pqty{\vb{y}} G\pqty{\vb{x}, t; \vb{y}, s} F\pqty{\vb{y}, s}.
 \end{equation}
 
-Therefore, \(G\) is the \term{(Dirichlet) Green's function} for the heat equation on \(\RR^n\). In particular, it satisfies that
+Therefore, \(G\) is the \term{(Dirichlet) Green's function} for the heat equation on \(\RR^n\). In particular, it satisfies
 \begin{equation}
     G_t - \kappa \laplacian G = \diracdelta^n \pqty{\vb{x} - \vb{y}} \diracdelta\pqty{t - s},
 \end{equation}
@@ -613,7 +613,7 @@ Indeed, we have
     \end{align}
 \end{subequations}
 
-Clearly, if \(s > t\) and if \(s < t\), the equation is satisfies, and we have
+Clearly, if \(s > t\) and if \(s < t\), the equation is satisfied, and we have
 \begin{equation}
     \rightbar{\hat{G}\pqty{\vb*{\lambda}, t; \vb{y}, s}}_{t = s^-}^{t = s^+} = \exp\pqty{- i \vb*{\lambda} \vdot \vb{y}}.
 \end{equation}

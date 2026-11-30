@@ -1,7 +1,7 @@
 \section{Fourier Series}
 \subsection{Motivation}
 
-In the early 1800s, J. Fourier studied heat conduction along metal rot. This led him to investigate \(2 \pi\)-periodic functions, i.e., functions for which
+In the early 1800s, J. Fourier studied heat conduction along a metal rod. This led him to investigate \(2 \pi\)-periodic functions, i.e., functions for which
 \begin{equation}
     f\pqty{\theta + 2\pi} = f\pqty{\theta} \quad \forall \theta.
 \end{equation}
@@ -20,7 +20,7 @@ Fourier made the following claim.
     \end{equation}
 \end{claim}
 
-This claim is not true in general, and we will discuss it in more details in a future section.
+This claim is not true in general, and we will discuss it in more detail in a future section.
 
 \subsection{Modern Treatment}
 
@@ -54,7 +54,7 @@ Certainly, \(e_n \in V\) for all \(n \in \ZZ\), and the inner product satisfies
 \end{equation}
 i.e., \(\inner{e_m}{e_n} = L \kronecker_{mn}\). So \(\set{e_n}\) are orthogonal in \(V\) and \(\norm{e_n}^2 = L\).
 
-Recall from \textit{IA Vectors and Matrices}, that if \(V_N\) is an \(N\)-dimensional vector space, and the set \(\set{\vb{e}_n}_{n = 1}^{N}\) were orthogonal and \(\norm{\vb{e}_n}^2 = L\), then for any \(\vb{x} \in L_N\), we can write
+Recall from \textit{IA Vectors and Matrices}, that if \(V_N\) is an \(N\)-dimensional vector space, and the set \(\set{\vb{e}_n}_{n = 1}^{N}\) were orthogonal and \(\norm{\vb{e}_n}^2 = L\), then for any \(\vb{x} \in V_N\), we can write
 \begin{equation}
     \vb{x} = \sum_{n = 1}^{N} \hat{x}_n \vb{e}_n,
 \end{equation}
@@ -72,7 +72,7 @@ So for every \(\vb{x} \in V_N\), we have
     \vb{x} = \sum_{n = 1}^{N} \hat{x}_n \vb{e}_n, \quad \hat{x}_n = \frac{1}{L} \pqty{\vb{x} \vdot \vb{e}_n}.
 \end{equation}
 
-The question is can we do the same for \(V\), although \(V\) is not a finite-dimensional vector space (since no finite subset of \(\set{e_n}_{n \in \ZZ}\) is linearly dependent)? Well, let's see what happens if we try to do the same.
+The question is can we do the same for \(V\), although \(V\) is not a finite-dimensional vector space (since no finite subset of \(\set{e_n}_{n \in \ZZ}\) is linearly independent)? Well, let's see what happens if we try to do the same.
 
 Suppose an \(f \in V\) can be written in the form
 \begin{equation}
@@ -108,7 +108,7 @@ Note that this is precisely the same as \eqref{eq:fourier-claim-coefficient} wit
 
     Instead of writing an equal sign, we often use the symbol
     \begin{equation}
-        \label{eq:forier-series-notation-sim}%
+        \label{eq:fourier-series-notation-sim}%
         f\pqty{\theta} \sim \sum_{n \in \ZZ} \hat{f}_n \exp\pqty{\frac{2 \pi i n \theta}{L}}
     \end{equation}
     which means that the right-hand side is the Fourier series of the function on the left, \(f\).
@@ -120,7 +120,7 @@ We split this sum according to \(\set{n = 0} \cup \set{n > 0} \cup \set{n < 0}\)
 \begin{subequations}
     \begin{align}
         \sum_{n \in \ZZ} \hat{f}_n \exp\pqty{\frac{2 \pi i n \theta}{L}} &= \hat{f}_0 + \sum_{n = 1}^{\infty} \hat{f}_n \exp\pqty{\frac{2 \pi i n \theta}{L}} + \sum_{n = 1}^{\infty} \hat{f}_{-n} \exp\pqty{-\frac{2 \pi i n \theta}{L}} \\
-        &= \hat{f}_0 + \sum_{n = 1}^{\infty} \hat{f_n} \bqty{\cos \pqty{\frac{2 \pi n \theta}{L}} + i \sin \pqty{\frac{2 \pi n \theta}{L}}} + \sum_{n = 1}^{\infty} \hat{f}_{-n} \bqty{\cos \pqty{\frac{2 \pi n \theta}{L}} - i \sin \pqty{\frac{2 \pi n \theta}{L}}} \\
+        &= \hat{f}_0 + \sum_{n = 1}^{\infty} \hat{f}_n \bqty{\cos \pqty{\frac{2 \pi n \theta}{L}} + i \sin \pqty{\frac{2 \pi n \theta}{L}}} + \sum_{n = 1}^{\infty} \hat{f}_{-n} \bqty{\cos \pqty{\frac{2 \pi n \theta}{L}} - i \sin \pqty{\frac{2 \pi n \theta}{L}}} \\
         &= \hat{f}_0 + \sum_{n = 1}^{\infty} \bqty{\pqty{\hat{f}_n + \hat{f}_{-n}} \cos \pqty{\frac{2 \pi n \theta}{L}} + i \pqty{\hat{f}_n - \hat{f}_{-n}} \sin \pqty{\frac{2 \pi n \theta}{L}}}
     \end{align}
 \end{subequations}
@@ -345,7 +345,7 @@ We will deal solely with such functions, and so the notation in \eqref{eq:fourie
     So
     \begin{subequations}
         \begin{align}
-            S_N f\pqty{0} - f\pqty{0} &= \frac{1}{2 \pi} \int_{-\pi}^{\pi} D_B\pqty{\theta} f\pqty{\theta} \dd{\theta} - f\pqty{0} \\
+            S_N f\pqty{0} - f\pqty{0} &= \frac{1}{2 \pi} \int_{-\pi}^{\pi} D_N\pqty{\theta} f\pqty{\theta} \dd{\theta} - f\pqty{0} \\
             &= \frac{1}{2 \pi} \int_{-\pi}^{\pi} D_N\pqty{\theta} \bqty{f\pqty{\theta} - f\pqty{0}} \dd{\theta} \\
             &= \frac{1}{2 \pi} \int_{- \pi}^{\pi} \sin \bqty{\pqty{N + \frac{1}{2}} \theta} F\pqty{\theta} \dd{\theta} \label{eq:fourier-series-convergence-result-non-regular}%
         \end{align}

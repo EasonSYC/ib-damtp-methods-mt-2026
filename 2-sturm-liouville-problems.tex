@@ -46,7 +46,7 @@ and we write
     for all \(y_1, y_2 \in V\).
 \end{definition}
 
-We say \(\pqty{\lambda, y} \in \CC \times \pqty{V \setminus \set{0}}\) is an \term{eigenvalue-eigenfunction pair} for \(L\), if \(Ly = \lambda_y\).
+We say \(\pqty{\lambda, y} \in \CC \times \pqty{V \setminus \set{0}}\) is an \term{eigenvalue-eigenfunction pair} for \(L\), if \(Ly = \lambda y\).
 
 \begin{proposition}[Properties of Self-Adjoint Operators]
     If \(L\) is self-adjoint on \(\pqty{V, \inner[w]{\cdot}{\cdot}}\), then:
@@ -103,7 +103,7 @@ as \(N \to \infty\).
 
 We will study problems of the form
 \begin{equation}
-    Ly = \lambda_y \qfor a < x < b
+    Ly = \lambda y \qfor a < x < b
 \end{equation}
 and with some supplementary boundary conditions at \(x = a\) and \(x = b\). Here, we restrict \(L\) to be a special type of differential operator.
 
@@ -164,7 +164,7 @@ We equip \(V\) with an inner product \(\inner[w]{\cdot}{\cdot}\), where \(w\) is
 \begin{proof}
     Take \(y_1, y_2 \in \contClass{2} \pqty{\ccintv{a}{b}}\). Then we have
     \begin{subequations}
-        \label{eq:sturm-ioiville-self-adjointness}%
+        \label{eq:sturm-liouville-self-adjointness}%
         \begin{align}
             \inner[w]{L y_1}{y_2} - \inner[w]{y_1}{L y_2} &= \int_{a}^{b} \frac{1}{w} \bqty{- \pqty{p y_1'}' + q y_1} \conjugate{y_2} w \dd{x} - \int_{a}^{b} y_1 \frac{1}{w} \bqty{- \pqty{p \conjugate{y_2}'}' + q \conjugate{y_2}} w \dd{x} \\
             &= \int_{a}^{b} \bqty{y_1 \pqty{p \conjugate{y_2}'}' - \pqty{p y_1'}' \conjugate{y_2}} \dd{x} \\
@@ -186,10 +186,10 @@ We equip \(V\) with an inner product \(\inner[w]{\cdot}{\cdot}\), where \(w\) is
     \end{equation}
     at this non-singular endpoint. Since \(\alpha_c^2 + \beta_c^2 \neq 0\), the vector \(\pmqty{\alpha_c \\ \beta_c}\) is non-zero, and so the determinant of the matrix, which is exactly \(W\pqty{y_1, \conjugate{y_2}}\pqty{c}\), must vanish. So at a non-singular endpoint, the right-hand side of \eqref{eq:sturm-liouville-wronskian} also vanishes.
 
-    This shows that the left-hand side of \eqref{eq:sturm-ioiville-self-adjointness} vanishes, i.e., \(L\) is self-adjoint on \(\pqty{V, \inner[w]{\cdot}{\cdot}}\).
+    This shows that the left-hand side of \eqref{eq:sturm-liouville-self-adjointness} vanishes, i.e., \(L\) is self-adjoint on \(\pqty{V, \inner[w]{\cdot}{\cdot}}\).
 \end{proof}
 
-\subsection{The Strum--Liouville Eigenvalue Problem}
+\subsection{The Sturm--Liouville Eigenvalue Problem}
 
 Recall we will be studying problems of the form \eqref{eq:sturm-liouville-problem} on \(a < x < b\), where \(y \in V\) is a subset of \(\contClass{2}\pqty{\ccintv{a}{b}}\) with real, homogeneous boundary conditions, and equipped with an inner product.
 
@@ -209,7 +209,7 @@ if \(\lambda_n \neq \lambda_m\), and for \(f \in V\), we can write
 \end{equation}
 where
 \begin{equation}
-    \hat{f_n} = \frac{\inner[w]{f}{y_n}}{\norm[w]{y_n}^2}.
+    \hat{f}_n = \frac{\inner[w]{f}{y_n}}{\norm[w]{y_n}^2}.
 \end{equation}
 \end{subequations}
 
@@ -423,7 +423,7 @@ Since \(x = 0\) is ordinary (see \textit{IA Differential Equations}), we can loo
 and the recurrence relations give
 \begin{equation}
     \label{eq:recurrence-relation}%
-    a_{k + 2} = \bqty{\frac{n \pqty{n + 1} - \lambda}{\pqty{n + 1} \pqty{n + 2}}} a_k
+    a_{k + 2} = \bqty{\frac{k \pqty{k + 1} - \lambda}{\pqty{k + 1} \pqty{k + 2}}} a_k
 \end{equation}
 and we get two linearly independent solutions
 \begin{subequations}
