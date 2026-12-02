@@ -386,11 +386,11 @@ then the Fourier series converges to \(f\) almost everywhere. However, this is n
 Given \(\functiondomain{f}{\cointv{0}{L}}{\CC}\), we can extend it to a \(2L\)-periodic function on \(\RR\) in two ways. Introduce the \(2L\)-periodic functions defined by
 \begin{subequations}
     \begin{align}
-        f_{\text{even}} \pqty{\theta} = \begin{cases}
+        f_{\textEven} \pqty{\theta} = \begin{cases}
             f\pqty{\theta}, & \theta \in \cointv{0}{L}, \\
             f\pqty{-\theta}, & \theta \in \cointv{-L}{0},
         \end{cases} \\
-        f_{\text{odd}} \pqty{\theta} = \begin{cases}
+        f_{\textOdd} \pqty{\theta} = \begin{cases}
             f\pqty{\theta}, & \theta \in \cointv{0}{L}, \\
             - f\pqty{-\theta}, & \theta \in \cointv{-L}{0}.
         \end{cases}
@@ -400,15 +400,15 @@ Given \(\functiondomain{f}{\cointv{0}{L}}{\CC}\), we can extend it to a \(2L\)-p
 Then the Fourier series of them look like
 \begin{subequations}
     \begin{align}
-        f_{\text{even}} \pqty{\theta} &\sim \frac{1}{2} A_0 + \sum_{n = 1}^{\infty} A_n \cos \pqty{\frac{2 n \pi \theta}{2 L}}, \\
-        f_{\text{odd}} \pqty{\theta} &\sim \sum_{n = 1}^{\infty} B_n \sin \pqty{\frac{2 n \pi \theta}{2 L}},
+        f_{\textEven} \pqty{\theta} &\sim \frac{1}{2} A_0 + \sum_{n = 1}^{\infty} A_n \cos \pqty{\frac{2 n \pi \theta}{2 L}}, \\
+        f_{\textOdd} \pqty{\theta} &\sim \sum_{n = 1}^{\infty} B_n \sin \pqty{\frac{2 n \pi \theta}{2 L}},
     \end{align}
 \end{subequations}
 where we have
 \begin{subequations}
     \label{eq:cosine-series-coefficients}%
     \begin{align}
-        A_n &= \frac{2}{2L} \int_{-L}^{L} f_{\text{even}}\pqty{\theta} \cos \pqty{\frac{2 n \pi \theta}{2 L}} \dd{\theta} \\
+        A_n &= \frac{2}{2L} \int_{-L}^{L} f_{\textEven}\pqty{\theta} \cos \pqty{\frac{2 n \pi \theta}{2 L}} \dd{\theta} \\
         &= \frac{2}{L} \int_{0}^{L} f\pqty{\theta} \cos \pqty{\frac{n \pi \theta}{L}} \dd{\theta},
     \end{align}
 \end{subequations}
@@ -416,12 +416,12 @@ and
 \begin{subequations}
     \label{eq:sine-series-coefficients}%
     \begin{align}
-        B_n &= \frac{2}{2L} \int_{-L}^{L} f_{\text{odd}}\pqty{\theta} \sin \pqty{\frac{2 n \pi \theta}{2 L}} \dd{\theta} \\
+        B_n &= \frac{2}{2L} \int_{-L}^{L} f_{\textOdd}\pqty{\theta} \sin \pqty{\frac{2 n \pi \theta}{2 L}} \dd{\theta} \\
         &= \frac{2}{L} \int_{0}^{L} f\pqty{\theta} \sin \pqty{\frac{n \pi \theta}{L}} \dd{\theta}.
     \end{align}
 \end{subequations}
 
-Note that \(f\pqty{\theta} = f_{\text{even}} \pqty{\theta} = f_{\text{odd}} \pqty{\theta}\), so these integrals only integrate \(f\) on our initially-defined range \(\cointv{0}{L}\), and allows for two different Fourier series expansions of \(f\) on \(\cointv{0}{L}\).
+Note that \(f\pqty{\theta} = f_{\textEven} \pqty{\theta} = f_{\textOdd} \pqty{\theta}\), so these integrals only integrate \(f\) on our initially-defined range \(\cointv{0}{L}\), and allows for two different Fourier series expansions of \(f\) on \(\cointv{0}{L}\).
 
 \begin{definition}[Sine/Cosine Series]
     Given \(\functiondomain{f}{\cointv{0}{L}}{\CC}\), we define the \term{cosine series} and \term{sine series} of \(f\), respectively, by

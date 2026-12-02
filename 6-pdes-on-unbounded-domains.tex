@@ -452,7 +452,7 @@ We attempt to compute the Fourier transform of the \(n\)-dimensional Gaussian.
     \end{subequations}
 \end{proof}
 
-\subsection{The Green's Function for the Heat Equation on \(\RR^n\)}
+\subsection{The Green's Function for Heat Equation on \(\RR^n\)}
 
 Suppose we want to solve the heat equation with forcing on \(\RR^n\)
 \begin{subequations}
@@ -619,3 +619,148 @@ Clearly, if \(s > t\) and if \(s < t\), the equation is satisfied, and we have
 \end{equation}
 
 This matches the jump condition by taking integral over \(t \in \oointv{s - \epsilon}{s + \epsilon}\) over the transformed equation, and taking \(\epsilon \to 0\).
+
+\subsection{The Green's Function for Laplace's Equation on \(\RR^n\)}
+
+\subsection{The Green's Function for Wave Equation on \(\RR^n\)}
+
+\subsection{The Wave Equation on the Half-Line}
+
+We would like to solve the IBVP
+\begin{subequations}
+    \label{eq:wave-equation-half-line-original}%
+    \begin{align}
+        v_{tt} - c^2 v_{xx} = P\pqty{x, t} &\qfor \pqty{x, t} \in \oointv{0}{\plusinfty} \times \oointv{0}{\plusinfty}, \\
+        v\pqty{0, t} = p\pqty{t} &\qfor t > 0, \\
+        v\pqty{x, 0} = q\pqty{x} &\qfor x > 0, \\
+        v_t\pqty{x, 0} = r\pqty{x} &\qfor x > 0.
+    \end{align}
+\end{subequations}
+
+We assume compatibility conditions \(p\pqty{0} = q\pqty{0}\) and \(p'\pqty{0} = r\pqty{0}\).
+
+\begin{proposition}[Equivalent Problem on the Half-Line]
+    The IBVP above is equivalent to the following problem on the half-line
+    \begin{subequations}
+        \label{eq:wave-equation-half-line-reduced}%
+        \begin{align}
+            u_{tt} - c^2 u_{xx} = F\pqty{x, y} & \qfor \pqty{x, t} \in \oointv{0}{\plusinfty} \times \oointv{0}{\plusinfty}, \\
+            u\pqty{0, t} = 0 & \qfor t > 0, \\
+            u\pqty{x, 0} = f\pqty{x} & \qfor x > 0, \\
+            u_t\pqty{x, 0} = g\pqty{x} & \qfor x > 0,
+        \end{align}
+    \end{subequations}
+    where
+    \[
+        F\pqty{0, t} = 0, \quad f\pqty{0} = 0, \quad g\pqty{0} = 0.
+    \]
+\end{proposition}
+
+\begin{proof}
+    Let \(v\) be a solution to \eqref{eq:wave-equation-half-line-original}. Then we define
+    \begin{equation}
+        u\pqty{x, y} = v\pqty{x, t} - \bqty{p\pqty{t + \frac{x}{c}} + Q\pqty{T} - Q\pqty{t + \frac{x}{c}}},
+    \end{equation}
+    where
+    \begin{equation}
+        Q\pqty{t} = \int_{0}^{t} \pqty{t - s} P\pqty{0, s} \dd{s}.
+    \end{equation}
+
+    Observe that \(Q\pqty{0} = Q'\pqty{0} = 0\), and the second derivative satisfies \(Q''\pqty{t} = P\pqty{0, t}\). Apply the differential operator
+    \begin{equation}
+        L = \partial_t^2 - c^2 \partial_x^2,
+    \end{equation}
+    we get
+    \begin{subequations}
+        \begin{align}
+            u_{tt} - c^2 u_{xx} &= P\pqty{x, t} - Q''\pqty{t} \\
+            &= P\pqty{x, t} - P\pqty{0, t} \\
+            &= F\pqty{x, t},
+        \end{align}
+    \end{subequations}
+    then note \(F\pqty{0, t} = 0\). Observing the boundary conditions satisfy
+    \begin{equation}
+        u\pqty{0, t} = p\pqty{t} - \bqty{p\pqty{t} + Q\pqty{t} - Q\pqty{t}} = 0,
+    \end{equation}
+    and the initial conditions satisfy
+    \begin{equation}
+        u\pqty{x, 0} = q\pqty{x} - \bqty{p\pqty{\frac{x}{c}} - Q\pqty{\frac{x}{c}}} = f\pqty{x},
+    \end{equation}
+    with \(f\pqty{0} = 0\) from compatibility conditions, and
+    \begin{equation}
+        u_t\pqty{x, 0} = r\pqty{x} - \bqty{p'\pqty{\frac{x}{c}} - Q'\pqty{\frac{x}{c}}} = g\pqty{x},
+    \end{equation}
+    with \(g\pqty{0} = 0\) from compatibility conditions. So \(u\) satisfies \eqref{eq:wave-equation-half-line-reduced} if and only if \(v\) satisfies \eqref{eq:wave-equation-half-line-original}.
+\end{proof}
+
+Now we focus on solving \eqref{eq:wave-equation-half-line-reduced}. We split this problem by using the superposition principle into:
+\begin{enumerate}[label=(\alph*)]
+    \item \(F = 0\), and \(f, g\) arbitrary;
+    \item \(F\) arbitrary, and \(f = g = 0\).
+\end{enumerate}
+
+To solve (a), we conduct an odd extension of \(f\) and \(g\) to the full line (i.e., make extension of the initial condition that are ``equal and opposite'' on the other side), to enforce that \(u\pqty{0, t} = 0\). Such odd extension would be continuous since \(f\pqty{0} = g\pqty{0} = 0\).
+
+\begin{proposition}[Solution to Zero Forcing Wave Equation on Half-Line]
+    The solution to (a) is given by
+    \begin{equation}
+        u\pqty{x, t} = \Phi_t \convolution g_{\textOdd} \pqty{x} + \pdv{t} \bqty{\Phi_t \convolution f_{\textOdd}} \pqty{x}.
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+    Consider the problem on the full line
+    \begin{subequations}
+        \begin{align}
+            w_{tt} - c^2 w_{xx} = 0 &\qfor \pqty{x, t} \in \RR \times \oointv{0}{\plusinfty}, \\
+            w\pqty{x, 0} = f_{\textOdd}\pqty{x} &\qfor x \in \RR, \\
+            w_t\pqty{x, 0} = g_{\textOdd}\pqty{x} &\qfor x \in \RR,
+        \end{align}
+    \end{subequations}
+
+    We know that the solution would be exactly
+    \begin{equation}
+        w\pqty{x, t} = \Phi_t \convolution g_{\textOdd} \pqty{x} + \pdv{t} \bqty{\Phi_t \convolution f_{\textOdd}} \pqty{x},
+    \end{equation}
+    and we could use Fourier transform to equivalently say that
+    \begin{equation}
+        \label{eq:wave-equation-half-line-fourier-solution}%
+        \hat{w}\pqty{\lambda, t} = \hat{\Phi}_t \hat{g}_{\textOdd} \pqty{\lambda} + \pdv{t} \bqty{\hat{\Phi}_t \hat{f}_{\textOdd}} \pqty{\lambda}.
+    \end{equation}
+
+    As a fact, note that \(\functionmap{\sigma}{x}{\sigma\pqty{x}}\) is odd/even if and only if \(\functionmap{\hat{\sigma}}{\lambda}{\hat{\sigma}\pqty{\lambda}}\) is odd/even (i.e., the Fourier transform preserves parity). Recall that
+    \begin{equation}
+        \hat{\Phi}_t \pqty{\lambda} = \frac{\sin \pqty{c \abs{\lambda} t}}{c \abs{\lambda}} \qand \pdv{t} \hat{\Phi}_t \pqty{\lambda} = \cos \pqty{c \abs{\lambda} t},
+    \end{equation}
+    are both even. Even functions multiplied by odd functions are odd. So the right-hand side of \eqref{eq:wave-equation-half-line-fourier-solution} is odd in \(\lambda\), and hence \(\functionmap{w\pqty{\cdot, t}}{x}{w\pqty{x, t}}\) is odd in \(x\). Therefore, we have \(w\pqty{0, t} = 0\) for all \(t > 0\), and hence the restriction of \(w\) to the half-line is exactly the solution to (a).
+\end{proof}
+
+There is no surprise that the forcing term will also be odd extended to the full line to obtain the solution to (b).
+
+\begin{proposition}[Solution to Forced Wave Equation on Half-Line with Zero Initial Conditions]
+    The solution to (b) is given by
+    \begin{equation}
+        u\pqty{x, t} = \int_{0}^{t} \dd{s} \int \dd{y} \bqty{\Phi_{t - s}\pqty{x - y}} F_{\textOdd}\pqty{y, s}.
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+    Similarly, consider the problem on the full line
+    \begin{subequations}
+        \begin{align}
+            w_{tt} - c^2 w_{xx} = F_{\textOdd}\pqty{x, t} &\qfor \pqty{x, t} \in \RR \times \oointv{0}{\plusinfty}, \\
+            w\pqty{x, 0} = 0 &\qfor x \in \RR, \\
+            w_t\pqty{x, 0} = 0 &\qfor x \in \RR,
+        \end{align}
+    \end{subequations}
+    and we know that the solution would be exactly
+    \begin{equation}
+        w\pqty{x, t} = \int_{0}^{t} \dd{s} \int \dd{y} \bqty{\Phi_{t - s}\pqty{x - y}} F_{\textOdd}\pqty{y, s},
+    \end{equation}
+    which in the Fourier transform in the \(x\) variable reads
+    \begin{equation}
+        \hat{w}\pqty{\lambda, t} = \int_{0}^{t} \hat{\Phi}_{t - s}\pqty{\lambda} \hat{F}_{\textOdd}\pqty{\lambda, s} \dd{s}.
+    \end{equation}
+
+    So \(\hat{w}\) is odd in \(\lambda\), hence \(w\) is odd in \(x\), and hence \(w\pqty{0, t} = 0\) for all \(t > 0\). Therefore, the restriction of \(w\) to the half-line is exactly the solution to (b).
+\end{proof}
