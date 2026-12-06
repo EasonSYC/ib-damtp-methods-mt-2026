@@ -622,7 +622,365 @@ This matches the jump condition by taking integral over \(t \in \oointv{s - \eps
 
 \subsection{The Green's Function for Laplace's Equation on \(\RR^n\)}
 
+We will attempt to solve Laplace's equation on \(\RR^n\) with forcing term
+\begin{equation}
+    \laplacian G\pqty{\vb{x}; \vb{y}} = \diracdelta^n \pqty{\vb{x} - \vb{y}}
+\end{equation}
+for \(\vb{x}, \vb{y} \in \RR^n\). Assume that \(\abs{G\pqty{\vb{x}; \vb{y}}} \to 0\) as \(\abs{\vb{x}} \to \infty\) for each fixed \(\vb{y} \in \RR^n\) (here we assume \(n > 2\), and deal with the \(n = 2\) separately). We call \(G\) the \term{free space Green's function for the Laplacian}. For the intuition, it is very useful to think about the potential in electrostatics: \(G\) would be the potential at \(\vb{x}\) due to a unit point charge at \(\vb{y}\). Taking Fourier transforms, we have
+\begin{equation}
+    \hat{G} \pqty{\vb*{\lambda}; \vb{y}} = - \frac{1}{\abs{\vb*{\lambda}}^2} e^{- i \vb*{\lambda} \vdot \vb{y}}.
+\end{equation}
+
+\begin{proposition}[Fourier Transform of \(\abs{\vb{x}}^{-\alpha}\)]
+    For \(\alpha > 0\), we have
+    \begin{equation}
+        \fourier[\vb{x}][\vb*{\lambda}] \bqty{\abs{\vb{x}}^{-\alpha}} = C_{n, \alpha} \abs{\vb*{\lambda}}^{\alpha - n}
+    \end{equation}
+    for some constant \(C_{n, \alpha}\).
+\end{proposition}
+
+\begin{proof}
+    Denote \(f_{\alpha} \pqty{\vb{x}} = \abs{\vb{x}}^{-\alpha}\). Then by definition of the Fourier transform, we have
+    \begin{equation}
+        \hat{f}_{\alpha} \pqty{\vb*{\lambda}} = \int \dd[n]{\vb{x}} e^{- i \vb*{\lambda} \vdot \vb{x}} f_{\alpha} \pqty{\vb{x}}.
+    \end{equation}
+
+    Then with a change of variables \(\vb{x} = \tens{R}\transpose \vb{x}'\) with a rotation matrix \(\tens{R}\) with \(\det \tens{R} = 1\), we have
+    \begin{equation}
+        \hat{f}_{\alpha} \pqty{\vb*{\lambda}} = \int \dd[n]{\vb{x}} \abs{\tens{R}\transpose \vb{x}}^{-\alpha} e^{-i  \vb*{\lambda} \vdot \tens{R}\transpose \vb{x}} = \int \dd[n]{\vb{x}} \abs{\vb{x}}^{-\alpha} e^{-i \pqty{\tens{R} \vb*{\lambda}} \vdot \vb{x}} = \hat{f}_{\alpha} \pqty{\tens{R} \vb*{\lambda}}.
+    \end{equation}
+
+    Therefore, \(\hat{f}_{\alpha}\) is rotational invariant, and hence \(\hat{f}\) may only depend on \(\vb*{\lambda}\) through its modulus \(\abs{\vb*{\lambda}}\). So take \(\vb*{\lambda} = \lambda \vb{m}\) for a unit vector \(\vb{m}\), and substitute \(\vb{x}' = \lambda \vb{x}\), we have
+    \begin{equation}
+        \hat{f}_{\alpha} \pqty{\vb*{\lambda}} = \int \dd[n]{\vb{x}} \abs{\vb{x}}^{-\alpha} e^{- i \abs{\vb*{\lambda}} \pqty{\vb{m} \vdot \vb{x}}} = \abs{\vb*{\lambda}}^{-n} \int \dd[n]{\vb{x}'} \abs{\vb{x}'}^{-\alpha} e^{- i \pqty{\vb{m} \vdot \vb{x}'}} = C_{n, \alpha} \abs{\vb*{\lambda}}^{\alpha - n},
+    \end{equation}
+    where
+    \begin{equation}
+        C_{n, \alpha} = \int \dd[n]{\vb{x}} \abs{\vb{x}}^{-\alpha} e^{- i \pqty{\vb{m} \vdot \vb{x}}}
+    \end{equation}
+    is a constant only dependent on \(n\) and \(\alpha\).
+\end{proof}
+
+Therefore, setting \(\alpha = n - 2\), we have
+\begin{equation}
+    \frac{1}{\abs{\vb*{\lambda}}^2} = \frac{1}{C_{n, n - 2}} \fourier[\vb{x}][\vb*{\lambda}] \bqty{\abs{\vb{x}}^{-\pqty{n - 2}}} = \fourier[\vb{x}][\vb*{\lambda}] \bqty{c_n \abs{\vb{x}}^{-\pqty{n - 2}}}
+\end{equation}
+where \(c_n = \flatfrac{1}{C_{n, n - 2}}\).
+
+\begin{proposition}[Free Space Green's Function for the Laplacian]
+    The free space Green's function for the Laplacian on \(\RR^n\) for \(n > 2\) is
+    \begin{equation}
+        G\pqty{\vb{x}; \vb{y}} = - \frac{1}{\pqty{n - 2} \area\pqty{\sphere^{n - 1}} \abs{\vb{x} - \vb{y}}^{n - 2}},
+    \end{equation}
+    where \(\area\pqty{\sphere^{n - 1}}\) is the surface area of the unit sphere in \(\RR^n\). In particular, if \(n = 3\), we have
+    \begin{equation}
+        G\pqty{\vb{x}; \vb{y}} = - \frac{1}{4 \pi} \frac{1}{\abs{\vb{x} - \vb{y}}}.
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+    We have from the Fourier transform, that
+    \begin{equation}
+        \hat{G}\pqty{\vb{x}; \vb{y}} = - e^{- i \vb*{\lambda} \vdot \vb{y}} \fourier[\vb{x}][\vb*{\lambda}] \bqty{c_n \abs{\vb{x}}^{-\pqty{n - 2}}} = \fourier[\vb{x}][\vb*{\lambda}] \bqty{- c_n \abs{\vb{x} - \vb{y}}^{-\pqty{n - 2}}},
+    \end{equation}
+    i.e., we have
+    \begin{equation}
+        G\pqty{\vb{x}; \vb{y}} = - c_n \frac{1}{\abs{\vb{x} - \vb{y}}^{n - 2}}.
+    \end{equation}
+
+    Set \(\vb{y} = \vb{0}\). We have
+    \begin{equation}
+        \laplacian \abs{\vb{x}}^{2 - n} = \frac{\diracdelta^n \pqty{\vb{x}}}{c_n},
+    \end{equation}
+    and integrating over the unit ball \(\abs{\vb{x}} < 1\) gives
+    \begin{equation}
+        \frac{1}{c_n} = \int_{\abs{\vb{x}} \leq 1} \dd[n]{\vb{x}} \laplacian \abs{\vb{x}}^{2 - n} = - \oint_{\abs{\vb{x}} = 1} \grad \abs{\vb{x}}^{2 - n} \vdot \dd{\vb{S}} = \pqty{n - 2} \oint_{\abs{\vb{x}} = 1} \dd{S} = \pqty{n - 2} \area\pqty{\sphere^{n - 1}},
+    \end{equation}
+    as desired.
+\end{proof}
+
+\begin{proposition}[Free Space Green's Function for the Laplacian in \(\RR^2\)]
+    A Green's function for the Laplacian on \(\RR^2\) is
+    \begin{equation}
+        G\pqty{\vb{x}; \vb{y}} = \frac{1}{2 \pi} \log \abs{\vb{x} - \vb{y}}.
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+    Without loss of generality, we may set \(\vb{y} = \vb{0}\) by the translational invariance of the Laplacian. Then for \(r = \abs{\vb{x}} \neq 0\), we certainly have that
+    \begin{equation}
+        \laplacian \pqty{\log r} = \frac{1}{r} \pdv{r} \bqty{r \pdv{r} \log r} = \frac{1}{r} \pdv{r} \pqty{1} = 0.
+    \end{equation}
+
+    For any \(\epsilon > 0\), using the divergence theorem, we have
+    \begin{equation}
+        \iint_{\abs{\vb{x}} < \epsilon} \laplacian \pqty{\log r} \dd[2]{\vb{x}} = \oint_{\abs{\vb{x}} = \epsilon} \grad \pqty{\log r} \vdot \dd{\vb{S}} = \oint_{\abs{\vb{x}} = \epsilon} \frac{1}{r} \dd{S} = 2 \pi.
+    \end{equation}
+
+    So we have
+    \begin{equation}
+        \laplacian \pqty{\frac{1}{2 \pi} \log r} = \diracdelta^2 \pqty{\vb{x}},
+    \end{equation}
+    as required for a Green's function for the Laplacian in \(\RR^2\).
+\end{proof}
+
+In summary, the free space Green's function for the Laplacian on \(\RR^n\) is
+\begin{equation}
+    G\pqty{\vb{x}; \vb{y}} = \begin{cases}
+        - \dfrac{1}{\pqty{n - 2} \area\pqty{\sphere^{n - 1}} \abs{\vb{x} - \vb{y}}^{n - 2}} & n > 2, \\
+        \dfrac{1}{2 \pi} \log \abs{\vb{x} - \vb{y}} & n = 2.
+    \end{cases}
+\end{equation}
+
+Suppose now, instead, that we want to solve the Dirichlet problem for the Laplacian on a region \(\Omega \subseteq \RR^n\) with boundary \(\partial \Omega\), i.e.,
+\begin{subequations}
+    \begin{align}
+        \laplacian u = F &\qfor \vb{x} \in \Omega, \\
+        u = 0 &\qfor \vb{x} \in \partial \Omega.
+    \end{align}
+\end{subequations}
+
+We solve the corresponding Dirichlet Green's function which has the problem
+\begin{subequations}
+    \begin{align}
+        \laplacian \mathcal{G}\pqty{\vb{x}; \vb{y}} = \diracdelta^n \pqty{\vb{x} - \vb{y}} &\qfor \vb{x} \in \Omega, \\
+        \mathcal{G}\pqty{\vb{x}; \vb{y}} = 0 &\qfor \vb{x} \in \partial \Omega.
+    \end{align}
+\end{subequations}
+
+If such Green's function is found, then the solution is given by
+\begin{equation}
+    u\pqty{\vb{x}} = \int_{\Omega} \mathcal{G}\pqty{\vb{x}; \vb{y}} F\pqty{\vb{y}} \dd[n]{\vb{y}}.
+\end{equation}
+
+Note that subtracting the free space Green's function from the Dirichlet Green's function gives a harmonic function in \(\Omega\), i.e.,
+\begin{equation}
+    \laplacian \pqty{\mathcal{G}\pqty{\vb{x}; \vb{y}} - G\pqty{\vb{x}; \vb{y}}} = \diracdelta^n \pqty{\vb{x} - \vb{y}} - \diracdelta^n \pqty{\vb{x} - \vb{y}} = 0
+\end{equation}
+so they differ by a harmonic function in \(\Omega\), chosen uniquely such that the boundary condition is satisfied. the way to choose this is to effectively ``distribute point charges'' outside the domain \(\Omega\) at locations \(\vb{y}_0 \vb{y}_1, \ldots\), and effectively solve \(\mathcal{G}\) for
+\begin{equation}
+    \laplacian \mathcal{G}\pqty{\vb{x}; \vb{y}} = \diracdelta^n \pqty{\vb{x} - \vb{y}} + \sum_{j = 0}^{\infty} c_j \diracdelta^n \pqty{\vb{x} - \vb{y}_j}
+\end{equation}
+for \(\vb{x} \in \Omega\) and \(\vb{y}_j \notin \Omega\) for all \(j\). Restricting to \(\Omega\) recovers the original problem.
+
+\begin{example}
+    Consider the upper-half volume in \(\RR^3\) given by
+    \begin{equation}
+        \Omega = \set{\pqty{x_1, x_2, x_3} \in \RR^3}{x_3 > 0}.
+    \end{equation}
+
+    The boundary of this domain is the plane \(x_3 = 0\). Suppose \(\vb{y} = \pqty{y_1, y_2, y_3} \in \Omega\) be fixed. Intuitively, to cancel out at the boundary, we set a ``mirror'' point charge at \(\vb{y}_0 = \pqty{y_1, y_2, - y_3}\) with opposite charge. Then the Dirichlet Green's function is given by
+    \begin{equation}
+        \mathcal{G}\pqty{\vb{x}; \vb{y}} = G\pqty{\vb{x}; \vb{y}} - G\pqty{\vb{x}; \vb{y}_0} = - \frac{1}{4 \pi} \bqty{\frac{1}{\abs{\vb{x} - \vb{y}}} - \frac{1}{\abs{\vb{x} - \vb{y}_0}}}.
+    \end{equation}
+
+    We may indeed verify that if \(\vb{x} \in \Omega\), then
+    \begin{equation}
+        \laplacian \mathcal{G}\pqty{\vb{x}; \vb{y}} = \diracdelta^3 \pqty{\vb{x} - \vb{y}} - \diracdelta^3 \pqty{\vb{x} - \vb{y}_0} = \diracdelta^3 \pqty{\vb{x} - \vb{y}},
+    \end{equation}
+    since \(\vb{y}_0 \notin \Omega\), and hence \(\vb{x} - \vb{y}_0 \neq \vb{0}\) for all \(\vb{x} \in \Omega\). We also have on the boundary \(x_3 = 0\) that
+    \begin{equation}
+        \mathcal{G} \pqty{\vb{x}; \vb{y}} = - \frac{1}{4 \pi} \bqty{\frac{1}{\sqrt{\pqty{x_1 - y_1}^2 + \pqty{x_2 - y_2}^2 + y_3^2}} - \frac{1}{\sqrt{\pqty{x_1 - y_1}^2 + \pqty{x_2 - y_2}^2 + y_3^2}}} = 0.
+    \end{equation}
+
+    Therefore, the general solution within this region is given by
+    \begin{equation}
+        u\pqty{\vb{x}} = \iiint_{\Omega} \mathcal{G}\pqty{\vb{x}; \vb{y}} F\pqty{\vb{y}} \dd[3]{\vb{y}} = - \frac{1}{4 \pi} \iiint_{\Omega} \pqty{\frac{1}{\abs{\vb{x} - \vb{y}}} - \frac{1}{\abs{\vb{x} - \vb{y}_0}}} F\pqty{\vb{y}} \dd[3]{\vb{y}}.
+    \end{equation}
+\end{example}
+
 \subsection{The Green's Function for the Wave Equation on \(\RR^n\)}
+
+We now want to solve the problem
+\begin{subequations}
+    \begin{align}
+        u_{tt} - c^2 \laplacian u = F\pqty{\vb{x}, t} & \qfor \pqty{\vb{x}, t} \in \RR^n \times \oointv{0}{\plusinfty}, \\
+        u\pqty{\vb{x}, 0} = f\pqty{\vb{x}} & \qfor \vb{x} \in \RR^n, \\
+        u_t\pqty{\vb{x}, 0} = g\pqty{\vb{x}} & \qfor \vb{x} \in \RR^n.
+    \end{align}
+\end{subequations}
+
+As with the heat equation, we split the problem into two as follows:
+\begin{enumerate}[label=(\alph*)]
+    \item Zero forcing \(F = 0\) and non-zero initial data \(f\) and \(g\).
+    \item Non-zero forcing \(F \neq 0\) and zero initial data.
+\end{enumerate}
+
+We will solve using the function defined through its Fourier transform
+\begin{equation}
+    \hat{\Phi}_t \pqty{\vb*{\lambda}} = \frac{\sin \pqty{c t \abs{\vb*{\lambda}}}}{c \abs{\vb*{\lambda}}},
+\end{equation}
+i.e., the original function is given through the inverse Fourier transform
+\begin{equation}
+    \Phi_t \pqty{\vb{x}} = \frac{1}{\pqty{2 \pi}^n} \int \dd[n]{\vb*{\lambda}} e^{i \vb*{\lambda} \vdot \vb{x}} \frac{\sin \pqty{c t \abs{\vb*{\lambda}}}}{c \abs{\vb*{\lambda}}}.
+\end{equation}
+
+\begin{proposition}[\(\Phi_t \pqty{\vb{x}}\) in One Dimension]
+    When \(n = 1\), we have
+    \begin{equation}
+        \Phi_t \pqty{x} = \frac{1}{2 c} \bqty{H\pqty{x + ct} - H\pqty{x - ct}}
+    \end{equation}
+    where \(H\) is the Heaviside step function.
+\end{proposition}
+
+\begin{proof}
+    Calculating its Fourier transform, we have
+    \begin{equation}
+        \hat{\Phi}_t \pqty{\lambda} = \frac{1}{2c} \int_{-ct}^{ct} e^{- i \lambda x} \dd{x} = - \frac{1}{2 i \lambda c} \bqty{e^{- i c \lambda t} - e^{i c \lambda t}} = \frac{\sin \pqty{c t \abs{\lambda}}}{c \abs{\lambda}},
+    \end{equation}
+    as desired.
+\end{proof}
+
+\begin{proposition}[\(\Phi_t \pqty{\vb{x}}\) in Three Dimensions]
+    When \(n = 3\), we have
+    \begin{equation}
+        \Phi_t \pqty{\vb{x}} = \frac{1}{4 \pi c \abs{\vb{x}}} \bqty{\diracdelta \pqty{\abs{\vb{x}} - ct} - \diracdelta \pqty{\abs{\vb{x}} + ct}}.
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+    Using spherical polars
+    \begin{equation}
+        \vb*{\lambda} = \pmqty{r \cos \phi \sin \theta \\ r \sin \phi \sin \theta \\ r \cos \theta} \qfor \pqty{r, \theta, \phi} \in \oointv{0}{\plusinfty} \times \ccintv{0}{\pi} \times \cointv{0}{2 \pi},
+    \end{equation}
+    and aligning the \(\lambda_3\)-axis with the \(\vb{x}\) direction, we have \(\vb{x} \vdot \vb*{\lambda} = r \abs{\vb{x}} \cos \theta\).
+
+    Hence, integrating the inverse Fourier transform, we have
+    \begin{subequations}
+        \begin{align}
+            \iiint_{\abs{\vb*{\lambda}} < R} \dd[3] \vb*{\lambda} \hat{\Phi}_t \pqty{\vb*{\lambda}} e^{i \vb*{\lambda} \vdot \vb{x}} &= \int_{0}^{R} r^2 \dd{r} \int_{0}^{\pi} \sin \theta \dd{\theta} \int_{0}^{2 \pi} \dd{\phi} e^{i r \abs{\vb{x}} \cos \theta} \frac{\sin \pqty{c t r}}{c r} \\
+            &= 2 \pi \int_{0}^{R} \frac{\sin \pqty{r c t}}{i \abs{\vb{x}} c} \dd{r} \int_{0}^{\pi} \pdv{\theta} \pqty{e^{- i r \abs{\vb{x}} \cos \theta}} \dd{\theta} \\
+            &= 2 \pi \int_{0}^{R} \dd{r} \frac{\sin \pqty{r c t}}{i \abs{\vb{x}} c} \pqty{e^{- \abs{\vb{x}} r} - e^{\abs{\vb{x}} r}} \\
+            &= \frac{4 \pi}{c \abs{\vb{x}}} \int_{0}^{R} \dd{r} \sin \pqty{r c t} \sin \pqty{r \abs{\vb{x}}}.
+        \end{align}
+    \end{subequations}
+
+    Note the final integral is even in \(r\), so we integrate over \(\oointv{-R}{R}\) and divide by \(2\). Using the product-to-sum formula
+    \begin{equation}
+        \sin A \sin B = \frac{1}{2} \bqty{\cos \pqty{A - B} - \cos \pqty{A + B}} = \frac{1}{2} \Re \bqty{e^{i \pqty{A - B}} - e^{i \pqty{A + B}}},
+    \end{equation}
+    we have
+    \begin{subequations}
+        \begin{align}
+            \Phi_t \pqty{\vb{x}} &= \lim_{R \to \plusinfty} \bqty{\frac{1}{\pqty{2 \pi}^3} \iiint_{\abs{\vb*{\lambda}} < R} \dd[3] \vb*{\lambda} \hat{\Phi}_t \pqty{\vb*{\lambda}} e^{i \vb*{\lambda} \vdot \vb{x}}} \\
+            &= \lim_{R \to \plusinfty} \bqty{\frac{1}{\pqty{2 \pi}^3} \frac{2\pi}{c \abs{\vb{x}}} \frac{1}{2} \Re \pqty{\int_{-R}^{R} \dd{r} \bqty{e^{i r \pqty{\abs{\vb{x}} - ct}} - e^{i r \pqty{\abs{\vb{x}} + ct}}}}} \\
+            &= \frac{1}{2} \frac{1}{\pqty{2 \pi}^3} \frac{2\pi}{c \abs{\vb{x}}} \bqty{2 \pi \diracdelta\pqty{\abs{\vb{x}} - ct} - 2 \pi \diracdelta\pqty{\abs{\vb{x}} + ct}}
+        \end{align}
+    \end{subequations}
+    and the result follows.
+\end{proof}
+
+The \(n = 2\) case is more difficult.
+
+In both case, we may separate \(\Phi_t\) into \(\Phi_t^{\pm}\) such that \(\Phi_t = \Phi_t^+ - \Phi_t^-\), which are the \term{advanced} and \term{retarded} parts of \(\Phi_t \pqty{\vb{x}}\), in particular,
+\begin{equation}
+    \Phi_t^{\pm} \pqty{\vb{x}} = \frac{1}{4 \pi c \abs{\vb{x}}} \diracdelta \pqty{\abs{\vb{x}} \mp ct}
+\end{equation}
+for \(n = 3\), and
+\begin{equation}
+    \Phi_t^{\pm} \pqty{\vb{x}} = \frac{1}{2c} H\pqty{x \pm ct}
+\end{equation}
+for \(n = 1\).
+
+We have for \(t > 0\) that \(\Phi_t^- \pqty{\vb{x}} = 0\) for all \(\vb{x} \in \RR^n\), and for \(t < 0\) that \(\Phi_t^+ \pqty{\vb{x}} = 0\) for all \(\vb{x} \in \RR^n\).
+
+\begin{proposition}[Solution to (a) for the Problem]
+    The solution to (a) above is given by the convolution
+    \begin{equation}
+        u\pqty{\vb{x}, t} = \Phi_t \convolution f\pqty{\vb{x}} + \pdv{t} \Phi_t \convolution g\pqty{\vb{x}}.
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+    Taking Fourier transforms of both sides gives
+    \begin{subequations}
+        \begin{align}
+            \hat{u}_tt + c^2 \abs{\vb*{\lambda}}^2 \hat{u} &= 0, \\
+            \hat{u}\pqty{\vb*{\lambda}, 0} &= \hat{f}\pqty{\vb*{\lambda}}, \\
+            \hat{u}_t\pqty{\vb*{\lambda}, 0} &= \hat{g}\pqty{\vb*{\lambda}},
+        \end{align}
+    \end{subequations}
+    where \(\hat{u}\) is the Fourier transform of \(u\) with respect to \(\vb{x}\). The solution to the first equation is given by
+    \begin{equation}
+        \hat{u} \pqty{\vb*{\lambda}, t} = A\pqty{\vb*{\lambda}} \sin \pqty{c \abs{\vb*{\lambda}} t} + B\pqty{\vb*{\lambda}} \cos \pqty{c \abs{\vb*{\lambda}} t}
+    \end{equation}
+    and with initial conditions we can see
+    \begin{equation}
+        B\pqty{\vb*{\lambda}} = \hat{f}\pqty{\vb*{\lambda}} \qand A\pqty{\vb*{\lambda}} = \frac{1}{c \abs{\vb*{\lambda}}} \hat{g}\pqty{\vb*{\lambda}}.
+    \end{equation}
+
+    Therefore, simplifying this, we have
+    \begin{equation}
+        \hat{u}\pqty{\vb*{\lambda}, t} = \frac{\sin \pqty{c \abs{\vb*{\lambda}} t}}{c \abs{\vb*{\lambda}}} \hat{g}\pqty{\vb*{\lambda}} + \cos \pqty{c \abs{\vb*{\lambda}} t} \hat{f}\pqty{\vb*{\lambda}} = \hat{\Phi}_t\pqty{\vb*{\lambda}} \hat{g}\pqty{\vb*{\lambda}} + \pdv{t} \pqty{\hat{\Phi}_t\pqty{\vb*{\lambda}} \hat{f}\pqty{\vb*{\lambda}}},
+    \end{equation}
+    and hence taking the inverse Fourier transform with the convolution theorem gives the desired result.
+\end{proof}
+
+We now examine the first part of the solution when \(n = 3\) (the second part is similar). For \(t > 0\), the only contribution comes from \(\Phi_t^+\), and hence we have
+\begin{subequations}
+    \begin{align}
+        \pqty{\Phi_t \convolution g}\pqty{\vb{x}} &= \iiint_{\RR^3} \dd[3]{\vb{y}} \Phi_t^+\pqty{\vb{x} - \vb{y}} g\pqty{\vb{y}} \\
+        &= \iint_{\RR^3} \dd[3]{\vb{y}} \Phi_t \pqty{\vb{y}} g\pqty{\vb{x} - \vb{y}} \\
+        &= \iiint_{\RR^3} \dd[3]{\vb{y}} \frac{1}{4 \pi c \abs{\vb{y}}} \diracdelta \pqty{\abs{\vb{y}} - ct} g\pqty{\vb{x} - \vb{y}} \\
+        &= \frac{t}{4 \pi \pqty{c t}^2} \oiint_{\abs{\vb{y}} = ct} \dd{S} g\pqty{\vb{x} - \vb{y}},
+    \end{align}
+\end{subequations}
+which is interpreted as \(t\) times the average of \(g\) over the \term{sphere} of radius \(ct\) centred at \(\vb{x}\). This is similar for all odd \(n\), but if \(n\) is even, the average is instead taken over the \term{ball} of radius \(ct\) centred at \(\vb{x}\).
+
+The observations allows us to conclude what is known as \term{Huygens' principle}. There is a very different nature of light of an even or odd spacial dimensional universe. In odd dimensions, if it is pitch black and there is a flash of light at time \(t = 0\) at \(\vb{x}_0\), we will see (at the origin) a flash of light at time \(t = \flatfrac{\abs{\vb{x}_0}}{c}\) and then it will be pitch black again. In even dimensions, we will see a flash of light at time \(t = \flatfrac{\abs{\vb{x}_0}}{c}\), but then the light will slowly fade away instead!
+
+\begin{proposition}[Solution to (b) for the Problem]
+    The solution to (b) above is given by the convolution
+    \begin{equation}
+        u\pqty{\vb{x}, t} = \int_{0}^{t} \dd{s} \Phi_{t - s} \convolution F\pqty{\vb{x}, s} = \int_{0}^{t} \dd{s} \int \dd[n]{\vb{y}} \Phi_{t - s}\pqty{\vb{x} - \vb{y}} F\pqty{\vb{y}, s}.
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+    Taking Fourier transforms give
+    \begin{subequations}
+        \begin{align}
+            \hat{u}_{tt} + c^2 \abs{\vb*{\lambda}}^2 \hat{u} &= \hat{F}\pqty{\vb*{\lambda}, t}, \\
+            \hat{u}\pqty{\vb*{\lambda}, 0} &= 0, \\
+            \hat{u}_t\pqty{\vb*{\lambda}, 0} &= 0,
+        \end{align}
+    \end{subequations}
+    so all we need to do in this space is to find a Green's function \(G = G\pqty{t; s}\) for the differential operator
+    \begin{equation}
+        L = \dv[2]{t} + c^2 \abs{\vb*{\lambda}}^2
+    \end{equation}
+    and this is given by
+    \begin{equation}
+        G\pqty{t; s} = \begin{cases}
+            0 & \qfor t < s, \\
+            \hat{\Phi}_{t - s}\pqty{\vb*{\lambda}} = \dfrac{\sin \pqty{c \abs{\vb*{\lambda}} \pqty{t - s}}}{c \abs{\vb*{\lambda}}} & \qfor t > s.
+        \end{cases}
+    \end{equation}
+
+    Therefore,
+    \begin{equation}
+        \hat{u}\pqty{\vb*{\lambda}, t} = \int_{0}^{t} \dd{s} G\pqty{t; s} \hat{F}\pqty{\vb*{\lambda}, s} = \int_{0}^{t} \dd{s} \hat{\Phi}_{t - s}\pqty{\vb*{\lambda}} \hat{F}\pqty{\vb*{\lambda}, s},
+    \end{equation}
+    and the result follows from the convolution theorem.
+\end{proof}
+
+Much like with the heat equation, if we extend \(F\pqty{\vb{x}, t} = 0\) for \(t < 0\) and introduce the function
+\begin{equation}
+    G\pqty{\vb{x}, t; \vb{y}, s} = \Phi_{t - s}\pqty{\vb{x} - \vb{y}} H\pqty{t - s},
+\end{equation}
+then the solution to (b) is given by
+\begin{equation}
+    u\pqty{\vb{x}, t} = \int \dd{s} \int \dd[n]{\vb{y}} G\pqty{\vb{x}, t; \vb{y}, s} F\pqty{\vb{y}, s}.
+\end{equation}
+
+We call \(G\) the \term{Green's function for the Wave Equation on \(\RR^n\)} with vanishing initial data. We may check it indeed satisfies
+\begin{equation}
+    G_{tt} - c^2 \laplacian G = \diracdelta\pqty{t - s} \diracdelta^n\pqty{\vb{x} - \vb{y}},
+\end{equation}
+i.e., in the Fourier space,
+\begin{equation}
+    \hat{G}_{tt} + c^2 \abs{\vb*{\lambda}}^2 \hat{G} = e^{- i \vb*{\lambda} \vdot \vb{y}s} \diracdelta\pqty{t - s}.
+\end{equation}
 
 \subsection{The Wave Equation on the Half-Line}
 
