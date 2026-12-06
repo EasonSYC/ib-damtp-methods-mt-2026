@@ -690,11 +690,11 @@ where \(c_n = \flatfrac{1}{C_{n, n - 2}}\).
 
     Set \(\vb{y} = \vb{0}\). We have
     \begin{equation}
-        \laplacian \abs{\vb{x}}^{2 - n} = \frac{\diracdelta^n \pqty{\vb{x}}}{c_n},
+        \laplacian \abs{\vb{x}}^{2 - n} = - \frac{\diracdelta^n \pqty{\vb{x}}}{c_n},
     \end{equation}
-    and integrating over the unit ball \(\abs{\vb{x}} < 1\) gives
+    and integrating minus the Laplacian over the unit ball \(\abs{\vb{x}} < 1\) gives
     \begin{equation}
-        \frac{1}{c_n} = \int_{\abs{\vb{x}} \leq 1} \dd[n]{\vb{x}} \laplacian \abs{\vb{x}}^{2 - n} = - \oint_{\abs{\vb{x}} = 1} \grad \abs{\vb{x}}^{2 - n} \vdot \dd{\vb{S}} = \pqty{n - 2} \oint_{\abs{\vb{x}} = 1} \dd{S} = \pqty{n - 2} \area\pqty{\sphere^{n - 1}},
+        \frac{1}{c_n} = - \int_{\abs{\vb{x}} \leq 1} \dd[n]{\vb{x}} \laplacian \abs{\vb{x}}^{2 - n} = - \oint_{\abs{\vb{x}} = 1} \grad \abs{\vb{x}}^{2 - n} \vdot \dd{\vb{S}} = \pqty{n - 2} \oint_{\abs{\vb{x}} = 1} \dd{S} = \pqty{n - 2} \area\pqty{\sphere^{n - 1}},
     \end{equation}
     as desired.
 \end{proof}
@@ -769,7 +769,7 @@ for \(\vb{x} \in \Omega\) and \(\vb{y}_j \notin \Omega\) for all \(j\). Restrict
         \Omega = \set{\pqty{x_1, x_2, x_3} \in \RR^3}{x_3 > 0}.
     \end{equation}
 
-    The boundary of this domain is the plane \(x_3 = 0\). Suppose \(\vb{y} = \pqty{y_1, y_2, y_3} \in \Omega\) be fixed. Intuitively, to cancel out at the boundary, we set a ``mirror'' point charge at \(\vb{y}_0 = \pqty{y_1, y_2, - y_3}\) with opposite charge. Then the Dirichlet Green's function is given by
+    The boundary of this domain is the plane \(x_3 = 0\). Suppose \(\vb{y} = \pqty{y_1, y_2, y_3} \in \Omega\) is fixed. Intuitively, to cancel out at the boundary, we set a ``mirror'' point charge at \(\vb{y}_0 = \pqty{y_1, y_2, - y_3}\) with opposite charge. Then the Dirichlet Green's function is given by
     \begin{equation}
         \mathcal{G}\pqty{\vb{x}; \vb{y}} = G\pqty{\vb{x}; \vb{y}} - G\pqty{\vb{x}; \vb{y}_0} = - \frac{1}{4 \pi} \bqty{\frac{1}{\abs{\vb{x} - \vb{y}}} - \frac{1}{\abs{\vb{x} - \vb{y}_0}}}.
     \end{equation}
@@ -848,9 +848,9 @@ i.e., the original function is given through the inverse Fourier transform
     Hence, integrating the inverse Fourier transform, we have
     \begin{subequations}
         \begin{align}
-            \iiint_{\abs{\vb*{\lambda}} < R} \dd[3] \vb*{\lambda} \hat{\Phi}_t \pqty{\vb*{\lambda}} e^{i \vb*{\lambda} \vdot \vb{x}} &= \int_{0}^{R} r^2 \dd{r} \int_{0}^{\pi} \sin \theta \dd{\theta} \int_{0}^{2 \pi} \dd{\phi} e^{i r \abs{\vb{x}} \cos \theta} \frac{\sin \pqty{c t r}}{c r} \\
-            &= 2 \pi \int_{0}^{R} \frac{\sin \pqty{r c t}}{i \abs{\vb{x}} c} \dd{r} \int_{0}^{\pi} \pdv{\theta} \pqty{e^{- i r \abs{\vb{x}} \cos \theta}} \dd{\theta} \\
-            &= 2 \pi \int_{0}^{R} \dd{r} \frac{\sin \pqty{r c t}}{i \abs{\vb{x}} c} \pqty{e^{- \abs{\vb{x}} r} - e^{\abs{\vb{x}} r}} \\
+            \iiint_{\abs{\vb*{\lambda}} < R} \dd[3]{\vb*{\lambda}} \hat{\Phi}_t \pqty{\vb*{\lambda}} e^{i \vb*{\lambda} \vdot \vb{x}}
+            &= \int_{0}^{R} r^2 \dd{r} \int_{0}^{\pi} \sin \theta \dd{\theta} \int_{0}^{2 \pi} \dd{\phi} e^{i r \abs{\vb{x}} \cos \theta} \frac{\sin \pqty{c t r}}{c r} \\
+            &= 4 \pi \int_{0}^{R} r \dd{r} \frac{\sin \pqty{c t r}}{c} \frac{\sin \pqty{\abs{\vb{x}} r}}{\abs{\vb{x}} r} \\
             &= \frac{4 \pi}{c \abs{\vb{x}}} \int_{0}^{R} \dd{r} \sin \pqty{r c t} \sin \pqty{r \abs{\vb{x}}}.
         \end{align}
     \end{subequations}
@@ -872,7 +872,7 @@ i.e., the original function is given through the inverse Fourier transform
 
 The \(n = 2\) case is more difficult.
 
-In both case, we may separate \(\Phi_t\) into \(\Phi_t^{\pm}\) such that \(\Phi_t = \Phi_t^+ - \Phi_t^-\), which are the \term{advanced} and \term{retarded} parts of \(\Phi_t \pqty{\vb{x}}\), in particular,
+In both cases, we may separate \(\Phi_t\) into \(\Phi_t^{\pm}\) such that \(\Phi_t = \Phi_t^+ - \Phi_t^-\), which are the \term{advanced} and \term{retarded} parts of \(\Phi_t \pqty{\vb{x}}\). In particular,
 \begin{equation}
     \Phi_t^{\pm} \pqty{\vb{x}} = \frac{1}{4 \pi c \abs{\vb{x}}} \diracdelta \pqty{\abs{\vb{x}} \mp ct}
 \end{equation}
@@ -882,12 +882,12 @@ for \(n = 3\), and
 \end{equation}
 for \(n = 1\).
 
-We have for \(t > 0\) that \(\Phi_t^- \pqty{\vb{x}} = 0\) for all \(\vb{x} \in \RR^n\), and for \(t < 0\) that \(\Phi_t^+ \pqty{\vb{x}} = 0\) for all \(\vb{x} \in \RR^n\).
+For \(n = 3\), we have \(\Phi_t^- \pqty{\vb{x}} = 0\) for \(t > 0\) and \(\Phi_t^+ \pqty{\vb{x}} = 0\) for \(t < 0\), so that the support is causal.
 
 \begin{proposition}[Solution to (a) for the Problem]
     The solution to (a) above is given by the convolution
     \begin{equation}
-        u\pqty{\vb{x}, t} = \Phi_t \convolution f\pqty{\vb{x}} + \pdv{t} \Phi_t \convolution g\pqty{\vb{x}}.
+        u\pqty{\vb{x}, t} = \Phi_t \convolution g\pqty{\vb{x}} + \pdv{t} \Phi_t \convolution f\pqty{\vb{x}}.
     \end{equation}
 \end{proposition}
 
@@ -895,7 +895,7 @@ We have for \(t > 0\) that \(\Phi_t^- \pqty{\vb{x}} = 0\) for all \(\vb{x} \in \
     Taking Fourier transforms of both sides gives
     \begin{subequations}
         \begin{align}
-            \hat{u}_tt + c^2 \abs{\vb*{\lambda}}^2 \hat{u} &= 0, \\
+            \hat{u}_{tt} + c^2 \abs{\vb*{\lambda}}^2 \hat{u} &= 0, \\
             \hat{u}\pqty{\vb*{\lambda}, 0} &= \hat{f}\pqty{\vb*{\lambda}}, \\
             \hat{u}_t\pqty{\vb*{\lambda}, 0} &= \hat{g}\pqty{\vb*{\lambda}},
         \end{align}
@@ -920,14 +920,14 @@ We now examine the first part of the solution when \(n = 3\) (the second part is
 \begin{subequations}
     \begin{align}
         \pqty{\Phi_t \convolution g}\pqty{\vb{x}} &= \iiint_{\RR^3} \dd[3]{\vb{y}} \Phi_t^+\pqty{\vb{x} - \vb{y}} g\pqty{\vb{y}} \\
-        &= \iint_{\RR^3} \dd[3]{\vb{y}} \Phi_t \pqty{\vb{y}} g\pqty{\vb{x} - \vb{y}} \\
+        &= \iiint_{\RR^3} \dd[3]{\vb{y}} \Phi_t \pqty{\vb{y}} g\pqty{\vb{x} - \vb{y}} \\
         &= \iiint_{\RR^3} \dd[3]{\vb{y}} \frac{1}{4 \pi c \abs{\vb{y}}} \diracdelta \pqty{\abs{\vb{y}} - ct} g\pqty{\vb{x} - \vb{y}} \\
         &= \frac{t}{4 \pi \pqty{c t}^2} \oiint_{\abs{\vb{y}} = ct} \dd{S} g\pqty{\vb{x} - \vb{y}},
     \end{align}
 \end{subequations}
 which is interpreted as \(t\) times the average of \(g\) over the \term{sphere} of radius \(ct\) centred at \(\vb{x}\). This is similar for all odd \(n\), but if \(n\) is even, the average is instead taken over the \term{ball} of radius \(ct\) centred at \(\vb{x}\).
 
-The observations allows us to conclude what is known as \term{Huygens' principle}. There is a very different nature of light of an even or odd spacial dimensional universe. In odd dimensions, if it is pitch black and there is a flash of light at time \(t = 0\) at \(\vb{x}_0\), we will see (at the origin) a flash of light at time \(t = \flatfrac{\abs{\vb{x}_0}}{c}\) and then it will be pitch black again. In even dimensions, we will see a flash of light at time \(t = \flatfrac{\abs{\vb{x}_0}}{c}\), but then the light will slowly fade away instead!
+These observations allow us to conclude what is known as \term{Huygens' principle}. There is a very different nature of light in an even- or odd-dimensional universe. In odd dimensions, if it is pitch black and there is a flash of light at time \(t = 0\) at \(\vb{x}_0\), we will see (at the origin) a flash of light at time \(t = \flatfrac{\abs{\vb{x}_0}}{c}\) and then it will be pitch black again. In even dimensions, we will see a flash of light at time \(t = \flatfrac{\abs{\vb{x}_0}}{c}\), but then the light will slowly fade away instead!
 
 \begin{proposition}[Solution to (b) for the Problem]
     The solution to (b) above is given by the convolution
@@ -977,9 +977,9 @@ We call \(G\) the \term{Green's function for the Wave Equation on \(\RR^n\)} wit
 \begin{equation}
     G_{tt} - c^2 \laplacian G = \diracdelta\pqty{t - s} \diracdelta^n\pqty{\vb{x} - \vb{y}},
 \end{equation}
-i.e., in the Fourier space,
+i.e., in Fourier space,
 \begin{equation}
-    \hat{G}_{tt} + c^2 \abs{\vb*{\lambda}}^2 \hat{G} = e^{- i \vb*{\lambda} \vdot \vb{y}s} \diracdelta\pqty{t - s}.
+    \hat{G}_{tt} + c^2 \abs{\vb*{\lambda}}^2 \hat{G} = e^{- i \vb*{\lambda} \vdot \vb{y}} \diracdelta\pqty{t - s}.
 \end{equation}
 
 \subsection{The Wave Equation on the Half-Line}
@@ -1002,7 +1002,7 @@ We assume compatibility conditions \(p\pqty{0} = q\pqty{0}\) and \(p'\pqty{0} = 
     \begin{subequations}
         \label{eq:wave-equation-half-line-reduced}%
         \begin{align}
-            u_{tt} - c^2 u_{xx} = F\pqty{x, y} & \qfor \pqty{x, t} \in \oointv{0}{\plusinfty} \times \oointv{0}{\plusinfty}, \\
+            u_{tt} - c^2 u_{xx} = F\pqty{x, t} & \qfor \pqty{x, t} \in \oointv{0}{\plusinfty} \times \oointv{0}{\plusinfty}, \\
             u\pqty{0, t} = 0 & \qfor t > 0, \\
             u\pqty{x, 0} = f\pqty{x} & \qfor x > 0, \\
             u_t\pqty{x, 0} = g\pqty{x} & \qfor x > 0,
@@ -1017,7 +1017,7 @@ We assume compatibility conditions \(p\pqty{0} = q\pqty{0}\) and \(p'\pqty{0} = 
 \begin{proof}
     Let \(v\) be a solution to \eqref{eq:wave-equation-half-line-original}. Then we define
     \begin{equation}
-        u\pqty{x, y} = v\pqty{x, t} - \bqty{p\pqty{t + \frac{x}{c}} + Q\pqty{T} - Q\pqty{t + \frac{x}{c}}},
+        u\pqty{x, t} = v\pqty{x, t} - \bqty{p\pqty{t + \frac{x}{c}} + Q\pqty{t} - Q\pqty{t + \frac{x}{c}}},
     \end{equation}
     where
     \begin{equation}
@@ -1086,7 +1086,7 @@ To solve (a), we conduct an odd extension of \(f\) and \(g\) to the full line (i
         \hat{w}\pqty{\lambda, t} = \hat{\Phi}_t \hat{g}_{\textOdd} \pqty{\lambda} + \pdv{t} \bqty{\hat{\Phi}_t \hat{f}_{\textOdd}} \pqty{\lambda}.
     \end{equation}
 
-    As a fact, note that \(\functionmap{\sigma}{x}{\sigma\pqty{x}}\) is odd/even if and only if \(\functionmap{\hat{\sigma}}{\lambda}{\hat{\sigma}\pqty{\lambda}}\) is odd/even (i.e., the Fourier transform preserves parity). Recall that
+    A relevant fact is that \(\functionmap{\sigma}{x}{\sigma\pqty{x}}\) is odd/even if and only if \(\functionmap{\hat{\sigma}}{\lambda}{\hat{\sigma}\pqty{\lambda}}\) is odd/even (i.e., the Fourier transform preserves parity). Recall that
     \begin{equation}
         \hat{\Phi}_t \pqty{\lambda} = \frac{\sin \pqty{c \abs{\lambda} t}}{c \abs{\lambda}} \qand \pdv{t} \hat{\Phi}_t \pqty{\lambda} = \cos \pqty{c \abs{\lambda} t},
     \end{equation}
