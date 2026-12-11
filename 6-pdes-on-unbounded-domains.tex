@@ -61,7 +61,7 @@ We consider the first-order PDE in \(\RR^2\) of the form
     a\pqty{x, y} \pdv{u}{x} + b\pqty{x, y} \pdv{u}{y} = c\pqty{x, y, u} \qfor \pqty{x, y} \in \RR^2.
 \end{equation}
 
-Such a form is known as \term{quasi-linear}. Notice that the left-hand side is a directional derivative \(\vb{v} \vdot \grad\), where \(\vb{v}\pqty{x, y} = \pmqty{a & b}\transpose\). Assume the ``initial data'' is defined on some curve \(C\), i.e., \(\rightbar{u}{C} = f\) where \(f\) is known. To solve, we consider the \term{characteristic curves} of \(\vb{v}\), i.e., curves where \(\dot{\vb{x}} = \vb{v}\):
+Such a form is known as \term{quasi-linear}. Notice that the left-hand side is a directional derivative \(\vb{v} \vdot \grad\), where \(\vb{v}\pqty{x, y} = \pmqty{a & b}\transpose\). Assume the ``initial data'' is defined on some curve \(C\), i.e., \(\rightbar{u}_{C} = f\) where \(f\) is known. To solve, we consider the \term{characteristic curves} of \(\vb{v}\), i.e., curves where \(\dot{\vb{x}} = \vb{v}\):
 \begin{equation}
     \dv{x}{t} = a\pqty{x, y} \qand \dv{y}{t} = b\pqty{x, y}.
 \end{equation}
@@ -592,7 +592,7 @@ Now, define
 \end{equation}
 where \(H\) is the Heaviside step function. Also, set \(F\pqty{\vb{x}, t} = 0\) for \(t < 0\). Then the solution to (b) is therefore exactly
 \begin{equation}
-    u \pqty{\vb{x}, t} = \int \dd{s} \int \dd[n]\pqty{\vb{y}} G\pqty{\vb{x}, t; \vb{y}, s} F\pqty{\vb{y}, s}.
+    u \pqty{\vb{x}, t} = \int \dd{s} \int \dd[n]{\vb{y}} G\pqty{\vb{x}, t; \vb{y}, s} F\pqty{\vb{y}, s}.
 \end{equation}
 
 Therefore, \(G\) is the \term{(Dirichlet) Green's function} for the heat equation on \(\RR^n\). In particular, it satisfies
